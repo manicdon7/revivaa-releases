@@ -4,11 +4,6 @@
   "outputDirectory": "public",
   "redirects": [
     {
-      "source": "/",
-      "destination": "https://revivaa.itsmani.xyz/",
-      "permanent": false
-    },
-    {
       "source": "/:file(revivaa\\.apk|revivaa-32bit\\.apk)",
       "destination": "https://github.com/manicdon7/revivaa-releases/releases/latest/download/:file",
       "permanent": false
