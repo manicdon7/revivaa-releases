@@ -1,0 +1,58 @@
+/* Only what this page adds to site.css, which is a copy of the website's (revivaa-api/public/assets). Tokens only. */
+.bar-inner,
+.foot-inner {
+  max-width: 720px;
+}
+.doc {
+  padding-top: 40px;
+}
+.app-icon {
+  display: block;
+  margin-bottom: 20px;
+  border-radius: 20px;
+}
+.doc h1 {
+  margin-bottom: 8px;
+}
+.now {
+  margin: 0 0 24px;
+  color: var(--muted);
+}
+.now b {
+  color: var(--ink);
+}
+.notes p {
+  margin: 0 0 8px;
+  overflow-wrap: anywhere;
+}
+.versions {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.versions li {
+  padding: 18px 0;
+  border-top: 1px solid var(--line);
+}
+.versions h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+}
+.versions p {
+  margin: 4px 0;
+}
+.versions .meta a {
+  display: inline-block;
+  padding-block: 8px;
+  margin-right: 16px;
+}
+details {
+  margin-top: 32px;
+}
+details p {
+  margin: 14px 0 6px;
+}
+.doc > .meta + .meta {
+  margin-top: 8px;
+}

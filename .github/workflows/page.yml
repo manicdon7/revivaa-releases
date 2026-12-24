@@ -1,0 +1,27 @@
+# Writes the page again whenever a release changes. The push puts it live (Vercel).
+name: Page
+on:
+  release:
+    types: [published, edited, deleted, unpublished]
+  workflow_dispatch:
+concurrency: page
+permissions:
+  contents: write
+jobs:
+  page:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: node build.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - run: |
+          git add public/index.html
+          if git diff --cached --quiet; then echo "Nothing changed"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "The page, after a release"
+          git push

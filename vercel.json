@@ -3,7 +3,11 @@
   "framework": null,
   "outputDirectory": "public",
   "redirects": [
-    { "source": "/", "destination": "https://revivaa.itsmani.xyz/", "permanent": false },
+    {
+      "source": "/",
+      "destination": "https://revivaa.itsmani.xyz/",
+      "permanent": false
+    },
     {
       "source": "/:file(revivaa\\.apk|revivaa-32bit\\.apk)",
       "destination": "https://github.com/manicdon7/revivaa-releases/releases/latest/download/:file",
@@ -14,6 +18,21 @@
       "destination": "https://github.com/manicdon7/revivaa-releases/releases/download/:version/:file",
       "permanent": false
     },
-    { "source": "/all", "destination": "https://github.com/manicdon7/revivaa-releases/releases", "permanent": false }
+    {
+      "source": "/all",
+      "destination": "https://github.com/manicdon7/revivaa-releases/releases",
+      "permanent": false
+    }
+  ],
+  "headers": [
+    {
+      "source": "/assets/(.*).ttf",
+      "headers": [
+        {
+          "key": "cache-control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    }
   ]
 }
